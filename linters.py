@@ -86,6 +86,7 @@ class YamlLinter:
     def analyze_print(self,strings):
         '''Analyze report yaml'''
         error_count=0
+        string_num=1
         pattern_s=r'type|param|data|content'
         for string in strings:
             if (string.strip(' ') == '---' or string.strip(' ') == '-' or string.strip(' ') == 'content:'):
@@ -99,5 +100,5 @@ class YamlLinter:
                 if not re.search(pattern_s, result[0]):
                     error_count += 1
                     self.log_path.write_text (self.log_path.read_text()+"Error - unidentified parameter in line "+string_num+'\n')
-            num_string +=1 
+            string_num +=1 
         return error_count
