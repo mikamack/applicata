@@ -22,7 +22,12 @@ class YamlLinter:
             cwd = Path.cwd()
             yaml_path.parent.mkdir(parents=True, exist_ok=True)
             self.log_path.write_text(self.log_path.read_text()+'Report of Linter for '+file+':\n')
-            for p in yamllint.linter.run(yaml_path.open(mode='r', encoding='UTF-8'), yaml_config):
+            try:
+                pf=yaml_path.open(mode='r', encoding='UTF-8')
+            except:
+                pass
+            pf=yaml_path.open(mode='r', encoding='cp1251')
+            for p in yamllint.linter.run(pf, yaml_config):
                 if (p):
                     error_count += 1
                 self.log_path.write_text(self.log_path.read_text()+str(p.level)+' at line '+str(p.line)+': '+p.desc+'\n')
@@ -81,7 +86,6 @@ class YamlLinter:
     def analyze_print(self,strings):
         '''Analyze report yaml'''
         error_count=0
-        string_num=1
         pattern_s=r'type|param|data|content'
         for string in strings:
             if (string.strip(' ') == '---' or string.strip(' ') == '-' or string.strip(' ') == 'content:'):
@@ -95,5 +99,5 @@ class YamlLinter:
                 if not re.search(pattern_s, result[0]):
                     error_count += 1
                     self.log_path.write_text (self.log_path.read_text()+"Error - unidentified parameter in line "+string_num+'\n')
-            string_num +=1 
+            num_string +=1 
         return error_count
