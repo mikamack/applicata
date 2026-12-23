@@ -106,9 +106,33 @@ class UIHandler:
             dialog.destroy()
         except KeyError:
             print ("Elements list is empty")
-   
-    def search_button(self, query_dialog, query_param, query_condition , query_value , query_combination ,value_dictionary, query_cbx, query_cbx_condition, query_cbx_combination, query_entry_value, table_list):
+
+
+    def validate_data(self,param,value,dictionary_check):
+        '''search data validator'''
+        try:
+            if (dictionary_check[param][1] == 'Checkbox'):
+               if (value != '1' or value != 'true' or value != 'false' or value != 'True' or value != 'False' or value != '0'):
+                   messagebox.showerror("Error of "+param,param+' should be 0|1|true|false')
+                   return False
+
+            if (dictionary_check[param][1] == 'Spinbox' or dictionary_check[param][1] == 'Scale'):
+                try:
+                    float(value)
+                    return True
+                except ValueError:
+                    messagebox.showerror("Error of "+param, param+" should be a floating point")
+                    return False
+            return True
+        except KeyError:
+            return True
+            
+
+
+    def search_button(self, query_dialog, query_param, query_condition , query_value , query_combination ,value_dictionary, query_cbx, query_cbx_condition, query_cbx_combination, query_entry_value, table_list,validate_items):
         '''Handles the press Search'''
+        def validate():
+            pass
         def clear_up():
             '''Clearing up for next search before closing search dialog'''
             query_param.clear()
@@ -122,6 +146,7 @@ class UIHandler:
             query_entry_value.clear()       
             query_dialog.destroy()
 
+        
         table_list.delete(*table_list.get_children())
         dbc=DBHandler()
         '''parts of overall quere'''
@@ -137,10 +162,13 @@ class UIHandler:
                 value = query_value[i].get()
                 comb = query_combination [i].get()
                 if ((param!='') and (cond!='') and (value!='')):
-                   inner_list.append(value_dictionary[param])
-                   inner_list.append(cond)
-                   inner_list.append(value)
-                   inner_list.append(comb)
+                   if (self.validate_data(param,value,validate_items)):
+                       inner_list.append(value_dictionary[param])
+                       inner_list.append(cond)
+                       inner_list.append(value)
+                       inner_list.append(comb)
+                   else:
+                       return 1
                 else:
                    messagebox.showerror('Empty field!', 'Fill all required fields!')
                 query_parts.append(inner_list)
@@ -149,9 +177,12 @@ class UIHandler:
                 break
             res = dbc.search_record("_data",query_parts)
             #try 2, to search string with eol 
-            if not res:
-                query_parts[0][2]=query_parts[0][2]+"\n"
-                res = dbc.search_record("_data",query_parts)
+            try:
+                float(query_parts[0][2])
+            except ValueError:
+                if (not res):
+                    query_parts[0][2]=query_parts[0][2]+"\n"
+                    res = dbc.search_record("_data",query_parts)
             if len(res) > 0:
                 row_index=0
                 heading_list = ['','id']

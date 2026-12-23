@@ -8,13 +8,13 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'v0.9.0'
+        description: 'v0.9'
         required: true
-        default: 'v0.9.0'
+        default: 'v0.9'
       release_notes:
         description: 'Release notes'
         required: false
-        default: 'Release 0.9.0 early alpha'
+        default: 'Release 0.9 early alpha'
 
 
 permissions:
@@ -94,9 +94,6 @@ jobs:
       env:
         GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: |
-        gh release create v0.9.0 release.zip \
-          --title "Release v0.9.0" \
-          --notes "Release 0.9.0 early alpha"
-
-
-
+        gh release create v0.9.${{ github.run_number }} release.zip \
+          --title "Release v0.9.${{ github.run_number }}" \
+          --notes "Release 0.9.${{ github.run_number }} early alpha"

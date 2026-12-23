@@ -18,12 +18,12 @@ class UIRender:
     
     #counter for search dialog's widgetsets
     index_factor=0
-    #StringVars controls for searching critirias
+    #StringVars controls for searching dialog fields. Everyone has appended row by row - within multiple criterias dialog
     query_param = []
     query_condition = []
     query_value = []
     query_combination = []
-
+    #Comboboxes of searching dialog fields. Declared as arrays because of multiple criteria rows - within multiple criterias dialog
     query_cbx = []
     query_cbx_combination = []
     query_cbx_condition = []
@@ -33,7 +33,9 @@ class UIRender:
     # dictionary for search parameters: 'label':'id'. after selecting label in search
     # dialog defines id and then passing to searching in db
     value_items={}
-
+    
+    # dict for search data validating
+    validate_items={}
     def register_ui(self,header):
        '''Dialog for register the user. Call when no database found/created/first started'''
        h = UIHandler()
@@ -54,7 +56,7 @@ class UIRender:
        pwd_textc= ttk.Entry(dialog, textvariable=pwd_c)
        pwd_textc.place(x=150,y=130)
        param=dialog
-       login_btn=ttk.Button(dialog, text='Regist4r', width=25, command=lambda: self.blur_register_ui(h,login_text,pwd_text,pwd_textc,param))
+       login_btn=ttk.Button(dialog, text='Register', width=25, command=lambda: self.blur_register_ui(h,login_text,pwd_text,pwd_textc,param))
        login_btn.place(x=90,y=160)
        exit_btn=ttk.Button(dialog,text='Exit',width=25, command=lambda: h.press_exit(param))
        exit_btn.place(x=90,y=210)
@@ -133,7 +135,7 @@ class UIRender:
        if handler.press_login(login, pwd) == 1:
           for item in list_widgets:
              item.destroy()
-          self.render_main_ui('BILC', dialog)
+          self.render_main_ui('Applicata', dialog)
  
     def blur_register_ui(self, handler, login, pwd, pwd_c, dialog):
        '''Register UI dialog hiding'''
@@ -141,10 +143,10 @@ class UIRender:
        if handler.press_register(login, pwd, pwd_c) == 1:
           for item in list_widgets:
              item.destroy()
-          self.render_main_ui('BILC', dialog)
+          self.render_main_ui('Applicata', dialog)
    
     def render_add_ui(self):
-       '''Dialog for addition data to BILC's db'''
+       '''Dialog for addition data to Aplicata's db'''
        h = UIHandler()
 
        add_dialog=tk.Toplevel()
@@ -230,17 +232,24 @@ class UIRender:
        query_del=tk.Button(query_dialog,text='-',width=1,command=lambda: self.render_del_search(self.query_param,self.query_condition,self.query_value,self.query_combination))
        query_add.place(x=590,y=40)
        query_del.place(x=590,y=70)
-       query_start=tk.Button(query_dialog, text='Search', width=6, command=lambda: h.search_button(query_dialog,self.query_param, self.query_condition , self.query_value , self.query_combination , self.value_items, self.query_cbx, self.query_cbx_condition, self.query_cbx_combination, self.query_entry_value, self.table_list))
+       query_start=tk.Button(query_dialog, text='Search', width=6, command=lambda: h.search_button(query_dialog,self.query_param, self.query_condition , self.query_value , self.query_combination , self.value_items, self.query_cbx, self.query_cbx_condition, self.query_cbx_combination, self.query_entry_value, self.table_list, self.validate_items))
        query_start.place(x=x_pos+320,y=y_pos+400)
-       
+
+
     def prepare_list(self,param):
        '''parsing labels and ids from yaml for preparing param list'''
        for i in param:
          if (i['type'] == 'Tab'):
              tmp=i['content']
              self.prepare_list(tmp)
-         elif (i['type'] == 'Checkbutton' or i['type'] == 'Text' or i['type'] == 'Entry' or i['type'] == 'Listbox' or i['type'] == 'Scale' or i['type'] == 'Spinbox' or i['type'] == 'Combobox' or i['type'] == 'Radiobutton'):   
-             self.value_items.update({i['label'] : i['id']})    
+         elif (i['type'] == 'Checkbutton' or i['type'] == 'Text' or i['type'] == 'Entry' or i['type'] == 'Listbox' or i['type'] == 'Scale' or i['type'] == 'Spinbox' or i['type'] == 'Combobox'):   
+             self.value_items.update({i['label'] : i['id']}) 
+             self.validate_items.update({i['label'] : [i['id'],i['type']]})
+         elif( i['type'] == 'Radiobutton'):
+             self.value_items.update({i['id'] : i['value']})
+             self.validate_items.update({i['id'] : [i['value'],i['type']]})
+         #dictionary for future validation
+         #self.validate_items.update({i['id'] : i['type']}) 
        
     def render_add_search(self,dialog,x_pos,y_pos):
       '''This is for addition group of widgets for search data''' 
