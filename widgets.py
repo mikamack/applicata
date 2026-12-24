@@ -15,17 +15,17 @@ class TimeStamp(ttk.Frame):
 
         self.name = kwargs.pop("name", 'name')
         super().__init__(parwn, *args, **kwargs)
-        self.lab=ttk.Label(parwn,text=label_text)
-        self.lab.place(x=pos_x,y=pos_y)
+        self.lab=ttk.Label(parwn,text=label_text+":")
+        self.lab.place(x=pos_x-len(label_text)*10,y=pos_y)
         self.reg = self.winfo_toplevel().register(self.validate_date)        
         self.dd=ttk.Entry(parwn,width=16,textvariable=datetime_value,validate="key", validatecommand=(self.reg, "%d", "%i", "%S", "%P"))
-        self.dd.place(x=pos_x,y=pos_y+20)
+        self.dd.place(x=pos_x,y=pos_y)
 
 
      
    def cget(self,param):
        '''Get option from widget'''
-       if param == 'date_value':
+       if param == 'datetime_value':
             return super().cget(param)
    
    def configure(self,cnf=None,**kwargs):
@@ -87,7 +87,10 @@ class TableView(tk.Frame):
        self.textvariable=textvariable
        self.param_var=tk.StringVar(value='')
        self._updating = False
-
+       if (height<100):
+           height=100
+       if (width<280):
+           width=280 
        self.lg = ttk.LabelFrame(parwn,text=parameter,height=height+50,width=width+50)
        self.lg.place(x=pos_x-25,y=pos_y-15)
        
@@ -105,7 +108,7 @@ class TableView(tk.Frame):
        self.btn_add.place(x=pos_x+155,y=pos_y+height+5)
        self.btn_del = ttk.Button(parwn, text="-", width=3, command = lambda: self._del_button(self.tv))
        self.btn_del.place(x=pos_x+50,y=pos_y+height+5)
-       self.param = ttk.Entry(parwn,width=12,textvariable=self.param_var)
+       self.param = ttk.Entry(parwn,width=10,textvariable=self.param_var)
        self.param.place(x=pos_x+195,y=pos_y+height+5)
 
        
