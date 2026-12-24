@@ -87,8 +87,8 @@ jobs:
       run: |
         cp -r yaml artifacts/app-windows-latest/yaml
         cp -r templates artifacts/app-windows-latest/templates
-        cp -r yaml artifacts/app-ubuntu-latest/yaml
-        cp -r templates artifacts/app-ubuntu-latest/templates
+        cp -r yaml artifacts/app-ubuntu-22.04/yaml
+        cp -r templates artifacts/app-ubuntu-22.04/templates
         zip -r release.zip artifacts/*
     - name: Create releases
       env:
