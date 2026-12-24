@@ -290,7 +290,7 @@ python main.py
   <br><b>to:</b> end value to stop.
   <br><b>resolution</b>: minimal value's stepping to/from end value
   <br><b>orient:</b>: horizontal or vertical representation
-  <br><b>valiue</b>: starting value
+  <br><b>value</b>: starting value
 </details>
 
 <details>
@@ -317,8 +317,8 @@ python main.py
   <br><b>pos_y:</b> TableView's left-upper corner's coordinate by y-axis of your monitor, in dots
   <br><b>label:</b> TableeView's name, which is displayed within it.
   <br><b>id:</b> Identifier. Just a unique alphabetical string to ensign this widget and to control it.
-  <br><b>width:</b> width of widget TableView.
-  <br><b>height:</b> height of widget TableView.
+  <br><b>width:</b> width of widget TableView. Should be>=280.
+  <br><b>height:</b> height of widget TableView. Should be >=100.
 </details>
 
 <details>
