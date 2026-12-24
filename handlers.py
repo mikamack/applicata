@@ -177,10 +177,7 @@ class UIHandler:
                 break
             res = dbc.search_record("_data",query_parts)
             #try 2, to search string with eol 
-            try:
-                float(query_parts[0][2])
-            except ValueError:
-                if (not res):
+            if (not res and not query_parts[0][2].isdigit()):
                     query_parts[0][2]=query_parts[0][2]+"\n"
                     res = dbc.search_record("_data",query_parts)
             if len(res) > 0:
